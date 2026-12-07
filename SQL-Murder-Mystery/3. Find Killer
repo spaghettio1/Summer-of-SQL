@@ -1,0 +1,12 @@
+SELECT *
+	FROM person AS p 
+	JOIN get_fit_now_member AS m
+		ON p.id = m.person_id
+	LEFT JOIN get_fit_now_check_in AS c
+		ON m.id = c.membership_id
+	LEFT JOIN drivers_license AS d
+		ON p.license_id = d.id
+	WHERE check_in_date = 20180109
+	AND membership_status = 'gold'
+	AND membership_id LIKE '48Z%'
+	AND plate_number LIKE '%H42W%'
