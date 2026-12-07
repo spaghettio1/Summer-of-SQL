@@ -1,0 +1,16 @@
+SELECT *
+	FROM person AS p
+	LEFT JOIN interview AS i
+	ON p.id = i.person_id
+	WHERE name = 'Jeremy Bowers';
+
+SELECT * 
+	   ,COUNT(person_id) AS attendance
+	FROM person AS p
+	LEFT JOIN facebook_event_checkin AS f
+		ON p.id = f.person_id 
+	LEFT JOIN drivers_license AS d
+		ON p.license_id = d.id
+	WHERE event_name = 'SQL Symphony Concert'
+	AND car_make = 'Tesla'
+	GROUP BY person_id
