@@ -1,0 +1,8 @@
+SELECT *
+		,MAX(address_number)
+  FROM person AS p
+  LEFT JOIN interview AS i
+    ON p.id = i.person_id
+  WHERE p.address_street_name = 'Franklin Ave' AND p.name LIKE 'Annabel%'
+    OR p.address_street_name = 'Northwestern Dr' 
+  GROUP BY p.address_street_name
